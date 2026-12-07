@@ -1,0 +1,7 @@
+{
+  "name": "power-up-chess",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Armenian Highlands: A Chess Variant",
+  "scripts": { "test": "node --test test/*.test.js" }
+}

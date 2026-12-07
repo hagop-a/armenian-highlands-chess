@@ -1,0 +1,205 @@
+/* Lake Sevan blue, Yerevan's rose tuff stone, apricot for anything you can act on. */
+:root {
+  --lake: #1f4452; --lake-deep: #17343f; --lake-line: #3d6573;
+  --tuff-light: #f0d3c2; --tuff-dark: #bd7c66;
+  --apricot: #f6ad4b; --pomegranate: #b3203a;
+  --ink: #2a1a1a; --text: #f3f7f8; --muted: #b5cbd3;
+  --board: min(calc(100vh - 220px), 94vw, 680px);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--lake); color: var(--text);
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  font: 16px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, h3 { font-family: Optima, Candara, "Avenir Next", sans-serif; line-height: 1.2; }
+h1 { font-size: 26px; margin: 0; }
+header {
+  display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between;
+  max-width: 1080px; margin: 0 auto; padding: 14px 20px;
+}
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+button, select { font: inherit; border-radius: 6px; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; padding: 6px 14px; color: var(--text); background: transparent; border: 1px solid var(--lake-line); }
+/* Only with a mouse: on touch screens, hover colors stick after a tap. */
+@media (hover: hover) {
+  button:hover:not(:disabled) { background: var(--lake-line); }
+}
+button:disabled, .card[aria-disabled="true"] { opacity: .45; cursor: default; }
+button.primary { background: var(--apricot); border-color: var(--apricot); color: var(--ink); font-weight: 600; }
+@media (hover: hover) { button.primary:hover { background: #ffc16c; } }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+main {
+  display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start;
+  max-width: 1080px; margin: 0 auto; padding: 0 12px 24px;
+}
+.table { width: var(--board); min-width: 300px; }
+aside { flex: 1 1 280px; max-width: 360px; padding-top: 8px; }
+
+.player { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 52px; padding: 6px 0; }
+.player .who { font-weight: 600; }
+.player.active .who { color: var(--apricot); }
+.player .lost { color: var(--muted); font-size: 18px; letter-spacing: -2px; }
+.player .hand { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.card { background: var(--lake-deep); font-size: 14px; padding: 5px 10px; }
+.card.playable { border-color: var(--apricot); }
+.card.on { background: var(--apricot); color: var(--ink); }
+
+.clock {
+  min-width: 92px; padding: 2px 10px; border-radius: 6px; text-align: center; background: var(--lake-deep); color: var(--muted);
+  font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.clock.running { background: var(--apricot); color: var(--ink); }
+.clock.low { background: var(--pomegranate); color: #fff; }
+.clock.low:not(.running) { opacity: .7; }
+
+#board {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1;
+  border: 3px solid var(--lake-deep); border-radius: 4px; overflow: hidden;
+}
+.sq {
+  position: relative; padding: 0; border: 0; border-radius: 0; aspect-ratio: 1; min-width: 0;
+  display: grid; place-items: center; color: var(--ink); background: var(--tuff-light); overflow: hidden;
+}
+.sq:hover:not(:disabled) { background: var(--tuff-light); }
+.sq.dark, .sq.dark:hover:not(:disabled) { background: var(--tuff-dark); }
+.sq:focus-visible { outline-offset: -4px; z-index: 2; }
+.sq > * { pointer-events: none; }
+.sq .terrain { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sq .sun { color: var(--pomegranate); opacity: .42; inset: 8%; width: 84%; height: 84%; }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: rgba(246, 173, 75, .45); }
+.sq.check::before { content: ""; position: absolute; inset: 0; background: rgba(179, 32, 58, .65); }
+.sq.sel { box-shadow: inset 0 0 0 5px var(--apricot); }
+.sq.sel .piece { transform: translateY(-4%); }
+.coord { position: absolute; font-size: 11px; font-weight: 600; opacity: .75; }
+.coord.f { right: 4px; bottom: 1px; } .coord.r { left: 4px; top: 1px; }
+.piece {
+  position: relative; font: calc(var(--board) / 8 * .82)/1 "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", serif;
+  paint-order: stroke fill; -webkit-text-stroke: 3px var(--ink); color: #fffaf3;
+}
+.piece.b { color: #2b1c1f; -webkit-text-stroke: 2px #f7e6dc; }
+.dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: var(--lake); opacity: .85; }
+.dot.hit { width: 92%; height: 92%; background: none; border: 5px solid var(--lake); }
+.effect { padding: 1px 8px; border-radius: 4px; font-size: 13px; background: var(--lake-line); }
+.tag {
+  position: absolute; left: 2px; bottom: 2px; padding: 0 5px; border-radius: 4px;
+  font-size: 11px; line-height: 16px; font-weight: 700; background: var(--lake-deep); color: #fff;
+}
+.tag.w { background: #fffaf3; color: var(--ink); border: 1px solid var(--ink); }
+.tag.b { background: #2b1c1f; border: 1px solid #f7e6dc; }
+.tag.ready { background: var(--apricot); color: var(--ink); }
+.tag.leave { background: var(--pomegranate); }
+.shielded { position: absolute; inset: 4%; border: 4px double #fff; border-radius: 50% 50% 46% 46%; box-shadow: 0 0 0 2px var(--lake); }
+.bonus {
+  position: absolute; width: 74%; height: 74%; border-radius: 50%; display: grid; place-content: center;
+  text-align: center; background: var(--lake-deep); color: #fff; font-size: calc(var(--board) / 8 * .42);
+  line-height: 1; font-weight: 700; border: 2px solid var(--apricot);
+}
+
+#practice { margin-bottom: 18px; padding: 12px 16px 16px; background: var(--lake-deep); border-radius: 6px; }
+#practice h2 { margin: 0; }
+#practice ol { margin: 8px 0 12px; padding-left: 20px; }
+#practice li { margin: 6px 0; }
+#practice-list { display: grid; gap: 8px; margin-top: 14px; }
+#practice-list button { text-align: left; }
+
+.board-wrap { position: relative; }
+#effects { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ghost { position: absolute; display: grid; place-items: center; color: var(--ink); }
+.arriving .piece, .arriving .shielded { visibility: hidden; }
+
+#status { font: 600 22px/1.3 Optima, Candara, sans-serif; }
+#claims { display: grid; gap: 8px; margin-top: 12px; }
+#claims:empty { display: none; }
+#hint { color: var(--muted); margin: 10px 0 16px; min-height: 3em; }
+#pool { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+#pool svg { width: 24px; height: 24px; color: var(--apricot); }
+#pool svg.used { color: var(--lake-line); }
+#pool span { margin-left: 6px; }
+aside h2 { font-size: 17px; margin: 22px 0 6px; }
+#log { height: 320px; overflow-y: auto; background: var(--lake-deep); border-radius: 6px; }
+#log table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#log thead, .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#log tr.odd { background: #1c3c49; }
+#log th, #log td { padding: 5px 8px; text-align: left; vertical-align: top; }
+#log .number { width: 60px; }
+#log tbody th { padding-left: 14px; color: var(--muted); font-weight: 600; }
+.entry { position: relative; } .entry + .entry { margin-top: 4px; }
+.san { font-weight: 700; white-space: nowrap; }
+.figure { margin-right: 3px; font: 22px/1 "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", serif; vertical-align: -2px; }
+.used-card { display: block; font-size: 12px; line-height: 1.3; color: var(--apricot); }
+#log td.notes { padding: 0 8px 6px 14px; font-size: 13px; line-height: 1.35; color: var(--apricot); }
+
+dialog { border: 0; border-radius: 10px; padding: 24px 28px; width: min(560px, 92vw); max-height: 88vh; overflow-y: auto; color: var(--ink); background: #fff; }
+dialog::backdrop { background: rgba(15, 35, 43, .7); }
+dialog h2 { margin: 0 0 14px; outline: none; } dialog h3 { margin: 20px 0 4px; }
+dialog p, dialog ul { margin: 6px 0; } dialog ul { padding-left: 20px; }
+dialog label { display: grid; gap: 4px; margin: 12px 0; font-weight: 600; }
+dialog small { font-weight: 400; color: #55686f; } dialog select:disabled { opacity: .5; }
+dialog select { padding: 8px; border: 1px solid #9fb3ba; background: #fff; color: var(--ink); }
+#join { margin: 12px 0; padding: 12px 14px; background: #eef4f6; border-radius: 6px; }
+#join label { margin: 0; } #join .row { margin-top: 6px; } #join p { margin: 6px 0 0; }
+#join-code { flex: 1; min-width: 0; min-height: 44px; padding: 8px; font: inherit; text-transform: uppercase; letter-spacing: 2px; border: 1px solid #9fb3ba; border-radius: 6px; }
+#join-code::placeholder { text-transform: none; letter-spacing: 0; }
+#join-error { color: var(--pomegranate); }
+#online-code { font-size: 40px; font-weight: 700; letter-spacing: 6px; text-align: center; -webkit-user-select: all; user-select: all; }
+dialog button { color: var(--ink); }
+@media (hover: hover) { dialog button:not(.primary):hover { background: #e3edf0; } }
+dialog :focus-visible { outline-color: var(--lake); }
+dt { font-weight: 700; margin-top: 10px; } dd { margin: 0; } dd.odds { font-size: 14px; } dd.lore { color: #55686f; font-size: 14px; }
+.row { display: flex; gap: 10px; margin-top: 18px; }
+#promo-options button { font-size: 16px; }
+
+/* ---------- phones ---------- */
+
+/* Shared by both ways of holding a phone. */
+@media (max-width: 760px), (max-height: 500px) {
+  h1 { font-size: 17px; }
+  nav { gap: 6px; }
+  nav button { flex: 1 1 auto; min-height: 40px; padding: 0 6px; font-size: 14px; white-space: nowrap; }
+  .player { min-height: 38px; padding: 4px 0; gap: 4px 8px; }
+  .player .lost { font-size: 16px; }
+  .player .clock { order: 1; margin-left: auto; min-width: 78px; font-size: 18px; }
+  .player .hand { order: 2; flex-basis: 100%; margin: 0; }
+  .player .hand:empty { display: none; }
+  .card { min-height: 38px; padding: 0 9px; font-size: 13px; }
+  .coord { font-size: 9px; } .coord.f { right: 2px; bottom: 0; } .coord.r { left: 2px; top: 0; }
+  .tag { left: 0; bottom: 0; padding: 0 2px; white-space: nowrap; font-size: min(10px, calc(var(--board) / 8 * .22)); line-height: 13px; letter-spacing: -.2px; }
+  .piece { -webkit-text-stroke-width: 2px; } .piece.b { -webkit-text-stroke-width: 1.5px; }
+  .sq.sel { box-shadow: inset 0 0 0 3px var(--apricot); }
+  .dot.hit { border-width: 3px; } .shielded { border-width: 3px; }
+  /* What to do now comes first; practice steps and the record follow. */
+  aside { display: flex; flex-direction: column; flex: 1 1 100%; max-width: none; min-width: 0; padding: 0; }
+  #practice { order: 1; } #pool { order: 2; } aside h2 { order: 3; } #log { order: 4; height: 240px; }
+  #practice h2 { order: 0; }
+  #status { font-size: 19px; }
+  #claims { margin-top: 6px; } #claims button { min-height: 44px; }
+  #hint { margin: 4px 0 12px; min-height: 1.5em; font-size: 15px; line-height: 1.4; }
+  dialog { padding: 18px 20px; max-height: 92svh; }
+  dialog button, dialog select { min-height: 44px; }
+}
+
+/* Upright: the board fills the width, unless that would push the turn and hints off screen. */
+@media (max-width: 760px) and (min-height: 501px), (max-width: 500px) {
+  :root { --board: min(100vw - 16px, max(296px, 100svh - 236px), 600px); }
+  header { padding: 8px; gap: 6px; }
+  h1, nav { width: 100%; }
+  main { gap: 4px; padding: 0 8px 24px; }
+  .table { min-width: 0; }
+}
+
+/* Sideways: the board on the left at full height, everything else scrolls beside it. */
+@media (max-height: 500px) and (min-width: 501px) {
+  :root { --board: calc(100svh - 16px); }
+  body {
+    display: grid; grid-template-columns: var(--board) minmax(0, 1fr); grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: 16px; padding: 8px;
+  }
+  main, .table { display: contents; }
+  .board-wrap { grid-column: 1; grid-row: 1 / span 4; align-self: start; position: sticky; top: 8px; }
+  header, .player, aside { grid-column: 2; }
+  header { width: 100%; padding: 0; gap: 4px; }
+  h1, nav { width: 100%; }
+}
