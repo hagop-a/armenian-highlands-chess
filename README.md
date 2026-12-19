@@ -15,5 +15,6 @@ The full rules, including how to play with a real board and cards, are in [RULES
 | `js/online.js` | Connects two devices with a game code, using the public PeerJS service (`js/vendor/`) |
 | `js/notation.js` | Short chess notation for the game record |
 | `js/ui.js`, `index.html`, `style.css` | The interface |
+| `img/` | The carved border around the board, with a thinner version for phones |
 | `js/practice.js` | Practice positions for each power-up and bonus |
 | `test/` | Run with `npm test` (needs Node.js) |

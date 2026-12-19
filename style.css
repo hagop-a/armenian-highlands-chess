@@ -4,7 +4,9 @@
   --tuff-light: #f0d3c2; --tuff-dark: #bd7c66;
   --apricot: #f6ad4b; --pomegranate: #b3203a;
   --ink: #2a1a1a; --text: #f3f7f8; --muted: #b5cbd3;
-  --board: min(calc(100vh - 220px), 94vw, 680px);
+  /* --table includes the carved border; --board is just the squares. --rim matches the border image. */
+  --table: max(300px, min(100vh - 196px, 94vw, 740px)); --rim: calc(56 / 912); --border: url(img/border.svg);
+  --board: calc(var(--table) * (1 - 2 * var(--rim)));
 }
 * { box-sizing: border-box; }
 body {
@@ -34,7 +36,7 @@ main {
   display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start;
   max-width: 1080px; margin: 0 auto; padding: 0 12px 24px;
 }
-.table { width: var(--board); min-width: 300px; }
+.table { width: var(--table); }
 aside { flex: 1 1 280px; max-width: 360px; padding-top: 8px; }
 
 .player { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 52px; padding: 6px 0; }
@@ -57,7 +59,7 @@ aside { flex: 1 1 280px; max-width: 360px; padding-top: 8px; }
 #board {
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1;
-  border: 3px solid var(--lake-deep); border-radius: 4px; overflow: hidden;
+  background: var(--tuff-dark); overflow: hidden;
 }
 .sq {
   position: relative; padding: 0; border: 0; border-radius: 0; aspect-ratio: 1; min-width: 0;
@@ -105,7 +107,7 @@ aside { flex: 1 1 280px; max-width: 360px; padding-top: 8px; }
 #practice-list { display: grid; gap: 8px; margin-top: 14px; }
 #practice-list button { text-align: left; }
 
-.board-wrap { position: relative; }
+.board-wrap { position: relative; width: var(--table); padding: calc(var(--table) * var(--rim)); background: var(--border) center / 100% 100%; box-shadow: 0 4px 18px rgba(0, 0, 0, .3); }
 #effects { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .ghost { position: absolute; display: grid; place-items: center; color: var(--ink); }
 .arriving .piece, .arriving .shielded { visibility: hidden; }
@@ -156,6 +158,7 @@ dt { font-weight: 700; margin-top: 10px; } dd { margin: 0; } dd.odds { font-size
 
 /* Shared by both ways of holding a phone. */
 @media (max-width: 760px), (max-height: 500px) {
+  :root { --rim: calc(56 / 1312); --border: url(img/border-phone.svg); }
   h1 { font-size: 17px; }
   nav { gap: 6px; }
   nav button { flex: 1 1 auto; min-height: 40px; padding: 0 6px; font-size: 14px; white-space: nowrap; }
@@ -183,18 +186,17 @@ dt { font-weight: 700; margin-top: 10px; } dd { margin: 0; } dd.odds { font-size
 
 /* Upright: the board fills the width, unless that would push the turn and hints off screen. */
 @media (max-width: 760px) and (min-height: 501px), (max-width: 500px) {
-  :root { --board: min(100vw - 16px, max(296px, 100svh - 236px), 600px); }
+  :root { --table: min(100vw - 16px, max(296px, 100svh - 236px), 600px); }
   header { padding: 8px; gap: 6px; }
   h1, nav { width: 100%; }
   main { gap: 4px; padding: 0 8px 24px; }
-  .table { min-width: 0; }
 }
 
 /* Sideways: the board on the left at full height, everything else scrolls beside it. */
 @media (max-height: 500px) and (min-width: 501px) {
-  :root { --board: calc(100svh - 16px); }
+  :root { --table: calc(100svh - 16px); }
   body {
-    display: grid; grid-template-columns: var(--board) minmax(0, 1fr); grid-template-rows: repeat(3, auto) 1fr;
+    display: grid; grid-template-columns: var(--table) minmax(0, 1fr); grid-template-rows: repeat(3, auto) 1fr;
     column-gap: 16px; padding: 8px;
   }
   main, .table { display: contents; }
