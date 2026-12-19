@@ -33,9 +33,9 @@
       steps: ['Choose a bishop that has been next to an enemy pawn for a turn.', 'Choose the pawn to convert.'],
     },
     shield: {
-      name: 'Khachkar’s Defense',
+      name: 'Mountain Ram’s Defense',
       text: 'Before your move, choose one of your pieces, not the king. It can’t be captured, converted or destroyed by a Push for your opponent’s next two turns. Protection ends if the piece moves, even this turn. Free: you still move.',
-      lore: 'Khachkars are carved Armenian cross-stones, often raised as memorials and for protection.',
+      lore: 'The Armenian mouflon, a wild mountain ram, still roams the rocky slopes of the Armenian Highlands.',
       steps: ['Choose the piece to protect, then move a different one.'],
     },
     march: {
@@ -422,7 +422,7 @@
       raid: () => `Fedayi Raid: ${at(a.from)} takes ${E.name(a.to)}, retreats to ${E.name(a.retreat)}`,
       push: () => 'Mamikonian Push from ' + E.name(a.from),
       convert: () => 'Illuminator converts the pawn on ' + E.name(a.target),
-      shield: () => 'Khachkar’s Defense on ' + at(a.sq),
+      shield: () => 'Mountain Ram’s Defense on ' + at(a.sq),
       march: () => `Tigran’s March: ${at(a.from)}${s.board[a.to] ? ' takes ' : ' to '}${E.name(a.to)}`,
       swap: () => `Cilician Passage: ${at(a.from)} swaps with ${at(a.to)}`,
       pass: () => 'Ararat Pass',

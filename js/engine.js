@@ -14,7 +14,7 @@
     powerUpsPerGame: 6,         // shared pool; once empty, the center gives nothing
     holdPlies: 2,               // enter on your turn, survive the reply, then claim
     leaveWithinTurns: 2,        // own turns to leave the square after claiming
-    khachkarTurns: 2,           // enemy turns a Khachkar protects a piece for, if it stays put
+    shieldTurns: 2,             // enemy turns Mountain Ram's Defense protects a piece for, if it stays put
     vahanTurns: 1,              // same, for the small shield bonus
     araratTurns: 3,             // own turns your sliders ignore mountains for, after playing it
     vishapTurns: 5,             // enemy turns a Vishap Stone keeps its square closed for
@@ -551,7 +551,7 @@
       }
       case 'shield':
         spend(s, c, 'shield');
-        s.board[a.sq] = Object.assign({}, s.board[a.sq], { shield: s.ply + 2 * RULES.khachkarTurns });
+        s.board[a.sq] = Object.assign({}, s.board[a.sq], { shield: s.ply + 2 * RULES.shieldTurns });
         return s;
       case 'step':
         spend(s, c, 'step');

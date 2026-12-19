@@ -66,7 +66,7 @@
     return best;
   }
 
-  // Free actions (Khachkar, Caravan) are only considered for the current turn.
+  // Free actions (Mountain Ram's Defense, Caravan) are only considered for the current turn.
   function choose(s, legal, levelName) {
     const level = LEVELS[levelName] || LEVELS.medium;
     deadline = Date.now() + level.ms;

@@ -38,7 +38,7 @@ test('practice: Illuminator', () => {
   }
 });
 
-test('practice: Khachkar’s Defense', () => {
+test('practice: Mountain Ram’s Defense', () => {
   const g = load('shield');
   go(g, 'shield', 'e5');
   for (const moves of ['h2h3 g8h7', 'h3h4 h7g8']) {

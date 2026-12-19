@@ -155,7 +155,7 @@ test('Illuminator does not work on a pawn that has only just arrived', () => {
   assert.ok(!g.legal.some((a) => a.k === 'convert'));
 });
 
-test("Khachkar's Defense is free and protects for exactly two enemy turns", () => {
+test("Mountain Ram's Defense is free and protects for exactly two enemy turns", () => {
   const g = pos('r6k/8/8/8/R7/8/8/7K w', { hands: { w: ['shield'], b: [] } });
   go(g, 'shield', 'a4');
   assert.equal(g.state.turn, 'w');
@@ -167,7 +167,7 @@ test("Khachkar's Defense is free and protects for exactly two enemy turns", () =
   assert.ok(find(g, 'move', 'a8', 'a4'));
 });
 
-test("Khachkar's Defense ends when the piece moves, by a move or a Caravan step", () => {
+test("Mountain Ram's Defense ends when the piece moves, by a move or a Caravan step", () => {
   const hands = { w: ['shield', 'step'], b: [] };
   const sameTurn = pos('r6k/8/8/8/R7/8/8/7K w', { hands });
   go(sameTurn, 'shield', 'a4');

@@ -36,10 +36,10 @@
       ],
     },
     {
-      id: 'shield', name: 'Khachkar’s Defense', fen: '6k1/5pp1/3p3p/4N3/8/8/5PPP/6K1',
+      id: 'shield', name: 'Mountain Ram’s Defense', fen: '6k1/5pp1/3p3p/4N3/8/8/5PPP/6K1',
       card: 'shield',
       steps: [
-        'The pawn on d6 is attacking your knight. Click the Khachkar’s Defense card, then the knight on e5.',
+        'The pawn on d6 is attacking your knight. Click the Mountain Ram’s Defense card, then the knight on e5.',
         'It’s still your turn. Leave the knight there and move a pawn.',
         'Now play Black and try to take the knight with the d6 pawn. You can’t for two Black turns, but you can on the third.',
         'Reset the position and protect the knight again, but this time move it to g6. Moving ends the protection, so the f7 pawn can take it.',
